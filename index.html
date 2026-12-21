@@ -341,6 +341,29 @@
     section{padding:48px 0}
     .albums{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
   }
+  /* Botão lateral "voltar ao topo": demônio metálico desenhado no Gemini,
+     fundo preto fundido ao site por máscara radial (sem forma geométrica). */
+  #btn-topo{
+    position:fixed; right:14px; z-index:55;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:64px; height:64px; padding:0; border:0; background:transparent;
+    cursor:pointer; opacity:0; visibility:hidden; transform:translateY(10px);
+    transition:opacity .35s ease,transform .35s ease,visibility .35s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #btn-topo.show{opacity:1; visibility:visible; transform:none}
+  #btn-topo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);
+            mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);
+    filter:drop-shadow(0 4px 10px #000c);
+    transition:transform .25s ease,filter .25s ease;
+  }
+  #btn-topo:hover img,#btn-topo:focus-visible img{
+    transform:translateY(-5px);
+    filter:drop-shadow(0 8px 14px #c1111f66);
+  }
+  @media (max-width:640px){#btn-topo{width:56px;height:56px;right:10px}}
 
 </style>
 <style>
@@ -1386,6 +1409,28 @@
       });
     });
   })();
+})();
+</script>
+<button type="button" id="btn-topo" aria-label="Voltar ao topo" title="Voltar ao topo">
+  <img src="assets/botao-topo.jpg" alt="" width="256" height="256" />
+</button>
+<script>
+(function(){
+  var btn = document.getElementById("btn-topo");
+  if(!btn) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    btn.classList.toggle("show", window.scrollY > 400);
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(update); }
+  }, { passive:true });
+  update();
+  btn.addEventListener("click", function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top:0, behavior: reduce ? "auto" : "smooth" });
+  });
 })();
 </script>
 </body>
