@@ -311,6 +311,13 @@
   .clip-btn .vplay svg{width:15px;height:15px;fill:#fff;display:block}
   .clip-btn strong{display:block;font-size:.98rem;line-height:1.25}
   .clip-btn small{color:var(--muted)}
+  .brasil-noites{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+  .brasil-noite{border:2px solid var(--line);border-top:4px solid var(--red);background:var(--panel);padding:20px 22px}
+  .brasil-noite .papel{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--red-bright);font-size:.88rem}
+  .brasil-noite h3{font-size:1.9rem;margin:4px 0 8px;text-transform:uppercase}
+  .brasil-noite p{margin:0;color:#d8d2c2}
+  @media (max-width:760px){.brasil-noites{grid-template-columns:1fr}}
+  .brasil-credito{color:var(--muted);font-size:.92rem;margin-top:12px}
   .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
   .gallery figure{border:2px solid var(--line);background:var(--panel);padding-bottom:10px;transition:border-color .2s ease}
   .gallery figure:hover{border-color:var(--red-bright)}
@@ -408,6 +415,7 @@
     <a class="link" href="#formacao">Formação</a>
     <a class="link" href="#galeria">Galeria</a>
     <a class="link" href="#videoclipes">Vídeos</a>
+    <a class="link" href="#brasil2026">Brasil 2026</a>
   </div>
 </nav>
 
@@ -618,6 +626,34 @@
         <figcaption>Leclercq e Sami lado a lado, Leipzig 2023.</figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="alt" id="brasil2026">
+  <div class="wrap reveal">
+    <h2>Brasil 2026</h2>
+    <p class="lede">Duas noites, dois papéis: o Kreator registrou a passagem pelo Brasil no vídeo oficial <strong>Krushers On The Road: Brazil 2026</strong>, com vozes da cena brasileira — entrevistas rápidas com Jessica (Korzus) e Prika (Nervosa) — e os fãs que fizeram as noites especiais.</p>
+    <div class="brasil-noites">
+      <article class="brasil-noite">
+        <span class="papel">Suporte do Slayer</span>
+        <h3>São Paulo</h3>
+        <p>Noite especial ao lado do Slayer, como banda de suporte, numa ocasião gigante de puro thrash metal — a banda agradeceu ao Slayer por dividir o palco.</p>
+      </article>
+      <article class="brasil-noite">
+        <span class="papel">Headline</span>
+        <h3>Curitiba</h3>
+        <p>Show completo como atração principal, com o dobro do tempo de palco da noite anterior.</p>
+      </article>
+    </div>
+    <button type="button" class="clip-btn" id="brasil2026-play" aria-label="Assistir ao vídeo oficial Krushers On The Road: Brazil 2026 incorporado nesta página">
+      <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+      <span><strong>Krushers On The Road: Brazil 2026</strong><small>Vídeo oficial · toca aqui no site, sem sair da página</small></span>
+    </button>
+    <div class="video-panel" id="brasil2026-panel">
+      <div class="video-panel-head"><strong>Krushers On The Road: Brazil 2026</strong></div>
+      <div class="video-frame" id="brasil2026-frame"></div>
+    </div>
+    <p class="brasil-credito">Fonte: vídeo do canal oficial do Kreator, divulgado pela banda e noticiado pelo <a href="https://bravewords.com/news/kreator-release-krushers-on-the-road-brazil-2026-video/" target="_blank" rel="noopener">BraveWords</a>. Crédito do material: Kreator.</p>
   </div>
 </section>
 
@@ -1410,6 +1446,29 @@
       });
     });
   })();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("brasil2026-play"),panel=document.getElementById("brasil2026-panel"),frame=document.getElementById("brasil2026-frame");
+  if(!btn||!panel||!frame)return;
+  btn.addEventListener("click",function(){
+    var hp=document.getElementById("hp-play");
+    if(hp&&/^Pausar/.test(hp.getAttribute("aria-label")||""))hp.click(); /* vídeo pausa o áudio do topo */
+    frame.innerHTML="";
+    var f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/hTg5VjTWZhk?rel=0&playsinline=1&autoplay=1";
+    f.title="Kreator — Krushers On The Road: Brazil 2026 (vídeo oficial)";
+    f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen=true;
+    f.addEventListener("error",function(){
+      frame.innerHTML='<div class="video-unavailable"><strong>Vídeo indisponível para exibição no site.</strong>O vídeo oficial não permitiu a incorporação nesta página.</div>';
+    });
+    frame.appendChild(f);
+    panel.classList.add("open");
+    btn.style.display="none";
+    panel.scrollIntoView({behavior:"smooth",block:"center"});
+  });
 })();
 </script>
 <button type="button" id="btn-topo" aria-label="Voltar ao topo" title="Voltar ao topo">
